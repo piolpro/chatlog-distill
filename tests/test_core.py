@@ -22,5 +22,10 @@ class DistillTests(unittest.TestCase):
         example = {"instruction":"use this", "output":"sk-abcdefghijklmnopqrstuvwxyz"}
         self.assertEqual(quality_issue(example), "secret")
 
+    def test_pem_header_at_start_of_line(self):
+        for intro in ("", "Please inspect:\n"):
+            example = {"instruction": intro + "-----BEGIN RSA PRIVATE KEY-----", "output": "Example reply with enough characters."}
+            self.assertEqual(quality_issue(example), "secret")
+
 if __name__ == "__main__":
     unittest.main()
